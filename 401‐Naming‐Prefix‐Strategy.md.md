@@ -1,156 +1,75 @@
 # 401 - Naming Prefix Strategy
 
-<!--
-  Maintainer Notice:
-  This naming convention ensures API stability - changes require core team approval.
-  Last updated: 2023-11-15
+<!-- 
+  Maintainer Guideline: 
+  This document defines universal naming rules for all core entities.
+  Changes require RFC (Request for Comments) approval.
 -->
 
-## Core Diagram Entity: Why `NFDiagram`?
+## Core Naming Principles
 
-### 🏆 Final Choice: `NFDiagram` (95/100)
-```dart
-NFDiagram(
-  nodes: [NFNode(...)],
-  edges: [NFEdge(...)]
-)
-```
-
-**Winning Attributes**:
-✅ **Universal Recognition**  
-✅ **Namespace Safety** (No Flutter/Firestore collisions)  
-✅ **Domain Neutrality** (Works for all node-based systems)  
-✅ **Future-Proof Structure** (Supports nested diagrams)
-
-[//]: # (Hidden: Add versioning policy link when available)
+### 🎯 Evaluation Criteria
+| Factor               | Weight | Description                                  |
+|----------------------|--------|----------------------------------------------|
+| **Clarity**          | 35%    | Instantly recognizable across domains       |
+| **Specificity**      | 30%    | Unambiguously describes entity's role       |
+| **Namespace Safety** | 20%    | Avoids conflicts with Flutter/Firestore     |
+| **Extensibility**    | 15%    | Supports future features without renaming   |
 
 ---
 
-## 📊 Evaluation Matrix
+## 📜 Mandatory Conventions
 
-### Comparison of Top Candidates
-| Name           | Clarity | Specificity | Safety | Extensibility | **Total** |
-|----------------|---------|-------------|--------|---------------|-----------|
-| `NFDiagram`    | 35/35   | 28/30       | 20/20  | 12/15         | **95**    |
-| `NFSchematic`  | 25/35   | 27/30       | 20/20  | 13/15         | **85**    |
-| `NFBlueprint`  | 28/35   | 24/30       | 18/20  | 10/15         | **80**    |
+### 1. Prefix Requirements
+- All public entities **must** use the `[Prefix]` namespace (e.g., `NF`).
+- Exception: Private/internal classes not exposed to end-users.
 
-<!--
-  Scoring Methodology:
-  - Clarity: How instantly recognizable the term is
-  - Specificity: Precision for node-edge relationships
-  - Safety: Collision risk with Flutter/Firestore
-  - Extensibility: Ability to handle future features
--->
+### 2. Suffix Standards
+| Suffix       | Usage Example          | Purpose                          |
+|--------------|------------------------|----------------------------------|
+| `Controller` | `[Prefix]CanvasController` | Handles user interactions        |
+| `Metadata`   | `[Prefix]DiagramMetadata`  | Serialization/deserialization    |
+| `Provider`   | `[Prefix]StateProvider`    | Manages cross-component state    |
 
 ---
 
-## 🚫 Rejected Alternatives
-
-### 1. `NFCanvas` (70/100)
-```dart
-// Conflict example with Flutter core
-import 'dart:ui' show Canvas;
-
-class NFCanvas { ... } // ❌ Ambiguous usage
+## 🔄 Versioning Policy
+```mermaid
+graph TD
+  A[API Change Proposal] --> B{Breaking?}
+  B -->|Yes| C[Major Version Bump + Migration Guide]
+  B -->|No| D[Minor/Patch Release]
 ```
-
-**Why Rejected**:  
-⚠️ Collides with `dart:ui.Canvas`  
-⚠️ Implies only rendering surface, not data model
-
-### 2. `NFGraph` (65/100)
-**Confusion Risks**:  
-- Data charts (bar/pie graphs) ≠ node graphs  
-- Mathematical graph theory terminology
 
 ---
 
-## 🔮 Future-Proofing Strategy
+## 🚫 Conflict Avoidance Rules
+1. **Flutter Core**:  
+   Scan `dart:ui` and `package:flutter` before finalizing names.  
+   Example: Avoid `Canvas`, `Painter`, `Stream`.  
 
-### Reserved Namespace Hierarchy
-```text
-NFDiagram
-├── NFNode
-│    ├── NFInputPort
-│    └── NFOutputPort
-├── NFEdge
-├── NFViewport
-└── NFDiagramMetadata
-```
-
-**Rules**:  
-1. `NF` prefix mandatory for all public entities
-2. Suffix indicates role:
-   - `*Controller` (Interaction handlers)
-   - `*Metadata` (Serialization helpers)
-   - `*Provider` (State management)
-
-<!--
-  Roadmap:
-  - 2024 Q2: Introduce NFCanvasController
-  - 2024 Q3: Add NFDiagramBundle for versioning
--->
+2. **Firestore**:  
+   Ensure JSON keys don’t collide with common Firestore fields like `id`, `path`.
 
 ---
 
-## 💻 Real-World Implementation
-
-### Basic Usage
+## Real-World Implementation Framework
 ```dart
-final diagram = NFDiagram(
-  nodes: [
-    NFNode(
-      id: 'start',
-      type: NFNodeType.trigger,
-      position: NFVector(100, 100)
-    )
-  ],
-  edges: [
-    NFEdge(
-      source: 'start',
-      target: 'process',
-      connector: NFBezierConnector()
-    )
-  ]
-);
+// Generic structure (replace [Entity] with actual name)
+class [Prefix][Entity] {
+  final List<[Prefix]Node> nodes;
+  final List<[Prefix]Edge> edges;
 
-// Serialization example
-final json = diagram.toJson(); 
-// Contains only NF-prefixed keys
-```
-
-### Firestore Compatibility
-```dart
-@JsonSerializable()
-class NFDiagram {
-  @JsonKey(name: 'nf_nodes')
-  List<NFNode> nodes;
-  
-  // Explicitly namespaced JSON keys
-  Map<String,dynamic> toJson() => _$NFDiagramToJson(this);
+  Map<String,dynamic> toJson() {
+    return {
+      '[prefix]_nodes': nodes.map((n) => n.toJson()).toList(),
+      '[prefix]_edges': edges.map((e) => e.toJson()).toList(),
+    };
+  }
 }
 ```
 
----
-
-## ⚠️ Breaking Change Policy
-
-1. **Major versions only** (semver v1.0.0 → v2.0.0)  
-2. 6-month deprecation cycle for removed features  
-3. Migration guides required for all namespace changes
-
-```mermaid
-graph LR
-  A[Proposed Change] --> B{Breaking?}
-  B -->|Yes| C[Version Bump + RFC]
-  B -->|No| D[Patch Release]
-```
-
----
-
 <!--
-  Revision History (Hidden in preview):
-  - 2023-11-01: Initial draft
-  - 2023-11-15: Added Firestore serialization example
+  Hidden: See entity-specific docs (e.g., 401-Naming-NFDiagram.md) 
+  for concrete implementations.
 -->

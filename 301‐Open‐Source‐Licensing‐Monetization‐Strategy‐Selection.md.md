@@ -15,7 +15,7 @@ We chose a **dual-licensing model** (MIT + commercial) paired with **tiered SaaS
 - 🛡️ **Prevent repackaging** with commercial licensing terms.  
 - ⚡ **Minimize service work** by focusing on product-led growth.  
 
-**Why This Works**: Hybrid models (e.g., GitLab, Redis) dominate markets by combining community trust with enterprise revenue. [Learn more below ↓](#detailed-analysis).
+**Why This Works**: Hybrid models (e.g., GitLab, Redis) dominate markets by combining community trust with enterprise revenue. [Learn more below ↓](#monetization-strategy-analysis).
 
 ---
 

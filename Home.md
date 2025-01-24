@@ -11,7 +11,7 @@
 -->
 
 ## 📑 Table of Contents  
-1. [Open Source Licensing & Monetization Strategy](301-Open-Source-Licensing-Monetization-Strategy-Selection.md)  
+1. [Open Source Licensing & Monetization Strategy](./301‐Open‐Source‐Licensing‐Monetization‐Strategy‐Selection.md)  
 
 <!-- ################################################# -->
 <!-- ## 🚧 Hidden Sections (For Future Expansion) 🚧 -->  
@@ -37,7 +37,7 @@
 
 🔗 **Key File**:  
 For licensing and monetization details, refer to:  
-[301-Open-Source-Licensing-Monetization-Strategy-Selection.md](301-Open-Source-Licensing-Monetization-Strategy-Selection.md)
+[301-Open-Source-Licensing-Monetization-Strategy-Selection.md](./301‐Open‐Source‐Licensing‐Monetization‐Strategy‐Selection.md)
 
 ---
 
